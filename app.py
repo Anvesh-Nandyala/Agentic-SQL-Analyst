@@ -324,13 +324,13 @@ if result is not None:
 
     interrupts = result.get("__interrupt__", [])
 
-    if interrupts:
+    @st.dialog("Human Approval Required", width="large", dismissible=False)
+    def approval_popup(interrupts):
 
         approval = interrupts[0].value
 
         st.divider()
 
-        st.subheader("Human Approval Required")
 
         st.warning(
             "Review the generated SQL before executing it."
@@ -462,6 +462,9 @@ if result is not None:
                     "Unable to process the decision. "
                     "Please start a new request."
                 )
+
+    if interrupts:
+        approval_popup(interrupts)
 
     else:
 
