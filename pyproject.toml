@@ -1,0 +1,40 @@
+[project]
+name = "text-to-sql"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Anvesh-Nandyala", email = "anveshnandyala09830@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.7",
+    "langchain>=1.5.3",
+    "langchain-community>=0.4.2",
+    "langchain-groq>=1.2.1",
+    "langgraph>=1.3.0",
+    "langgraph-checkpoint-sqlite>=3.1.3",
+    "langsmith>=0.16.10",
+    "pandas>=3.1.2",
+    "pydantic>=2.14.4",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "python-dotenv>=1.2.4",
+    "ruff>=0.17.6",
+    "sqlalchemy>=2.1.10",
+    "sqlglot>=30.39.0",
+    "streamlit>=1.68.0",
+]
+
+[project.scripts]
+text-to-sql = "text_to_sql:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "nbconvert>=7.17.2",
+]
