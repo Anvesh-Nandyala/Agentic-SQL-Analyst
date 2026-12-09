@@ -33,6 +33,9 @@ def route_schema(state: SQLAgentState):
 
 def route_generation(state: SQLAgentState):
 
+    if state.get("error") == "rate_limit":
+        return END
+
     if state["status"] == "generated":
         return "validate_query"
 
@@ -48,7 +51,7 @@ def route_generation(state: SQLAgentState):
         return "generate_sql"
 
     return "failure"
-    
+
 def route_validation(state: SQLAgentState):
 
     if state["status"] == "valid":

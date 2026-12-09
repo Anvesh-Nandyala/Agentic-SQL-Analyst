@@ -13,9 +13,9 @@ if not os.getenv("GROQ_API_KEY"):
 llm = ChatGroq(
     model="openai/gpt-oss-120b",
     temperature=0,
-    max_tokens=4096,
+    max_tokens=2048,
     timeout=60,
-    max_retries=2
+    max_retries=1
 )
 
 

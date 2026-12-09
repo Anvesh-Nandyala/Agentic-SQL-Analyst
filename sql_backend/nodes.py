@@ -6,6 +6,7 @@ from langchain_core.messages import (
 )
 
 from langgraph.types import interrupt
+from groq import RateLimitError
 
 from .state import SQLAgentState
 
@@ -203,6 +204,23 @@ def generate_sql(state: SQLAgentState) -> dict:
             "explanation": response.explanation,
             "status": "generated",
             "error": ""
+        }
+    except RateLimitError as e:
+
+        retry_after = e.response.headers.get("retry-after")
+
+        message = "Groq API rate limit exceeded."
+
+        if retry_after:
+            message += f" Please retry after {retry_after} seconds."
+        else:
+            message += " Please try again later."
+
+        return {
+            **base_update,
+            "status": "error",
+            "error": "rate_limit",
+            "answer": message
         }
 
     except Exception:
