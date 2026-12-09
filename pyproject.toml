@@ -39,3 +39,5 @@ build-backend = "uv_build"
 dev = [
     "nbconvert>=7.17.2",
 ]
+[tool.uv]
+package = false
