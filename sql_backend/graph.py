@@ -36,15 +36,19 @@ def route_generation(state: SQLAgentState):
     if state["status"] == "generated":
         return "validate_query"
 
-    if state["status"] in ["clarification", "rejected"]:
+    if state["status"] in [
+        "metadata",
+        "conversation",
+        "clarification",
+        "rejected"
+    ]:
         return END
 
     if state["attempts"] < MAX_ATTEMPTS:
         return "generate_sql"
 
     return "failure"
-
-
+    
 def route_validation(state: SQLAgentState):
 
     if state["status"] == "valid":

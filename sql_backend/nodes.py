@@ -120,9 +120,69 @@ def generate_sql(state: SQLAgentState) -> dict:
     }
 
     try:
+
         response = sql_generator.invoke(messages)
+        if response.action == "conversation":
+            return {
+                **base_update,
+                "query": "",
+                "status": "conversation",
+                "answer": response.message,
+                "error": ""
+            }
+
+        if response.action == "primary_keys":
+
+            lines = [
+                "| Table | Primary Key |",
+                "|---|---|"
+            ]
+
+            for table_name, schema in sorted(
+                state["schema"].items()
+            ):
+
+                primary_keys = [
+                    col["name"]
+                    for col in schema["columns"]
+                    if col["primary_key"]
+                ]
+
+                keys = (
+                    ", ".join(primary_keys)
+                    if primary_keys
+                    else "None visible"
+                )
+
+                lines.append(
+                    f"| {table_name} | {keys} |"
+                )
+
+            answer = (
+                "### Primary Keys in Authorized Tables\n\n"
+                + "\n".join(lines)
+            )
+
+            return {
+                **base_update,
+                "query": "",
+                "status": "metadata",
+                "answer": answer,
+                "error": ""
+            }
+
+        if response.action == "metadata":
+
+            return {
+                **base_update,
+                "query": "",
+                "status": "metadata",
+                "answer": response.message,
+                "error": ""
+            }
 
         if response.action == "clarify":
+
             return {
                 **base_update,
                 "status": "clarification",
@@ -130,6 +190,7 @@ def generate_sql(state: SQLAgentState) -> dict:
             }
 
         if response.action == "refuse":
+
             return {
                 **base_update,
                 "status": "rejected",
@@ -145,11 +206,19 @@ def generate_sql(state: SQLAgentState) -> dict:
         }
 
     except Exception:
+
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "SQL generation failed"
+        )
+
         return {
             **base_update,
             "status": "error",
             "error": "SQL generation failed."
         }
+
 
 
 def validate_query(state: SQLAgentState) -> dict:

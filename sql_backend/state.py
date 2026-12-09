@@ -29,6 +29,7 @@ class SQLAgentState(TypedDict, total=False):
         "rejected",
         "error",
         "clarification",
+        "metadata",
         "success"
     ]
 
@@ -37,7 +38,14 @@ class SQLGeneration(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    action: Literal["query", "clarify", "refuse"]
+    action: Literal[
+        "query",
+        "metadata",
+        "primary_keys",
+        "conversation",
+        "clarify",
+        "refuse"
+    ]
 
     query: str = Field(
         description="SQLite query or empty string"

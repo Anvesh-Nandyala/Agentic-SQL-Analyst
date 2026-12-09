@@ -3,26 +3,39 @@ from pathlib import Path
 DB_PATH = Path(__file__).resolve().parent.parent / "data" / "Chinook.db"
 
 
+# ALLOWED_TABLES = {
+#     "Artist",
+#     "Album",
+#     "Track",
+#     "Genre",
+#     "MediaType",
+#     "Invoice",
+#     "InvoiceLine",
+#     "Playlist",
+#     "PlaylistTrack"
+#    
+# }
 ALLOWED_TABLES = {
-    "Artist",
     "Album",
-    "Track",
+    "Artist",
+    "Customer",
+    "Employee",
     "Genre",
-    "MediaType",
     "Invoice",
     "InvoiceLine",
+    "MediaType",
     "Playlist",
     "PlaylistTrack",
-    "Employee",
-    "Customer"
+    "Track"
 }
 
 
-BLOCKED_COLUMNS = {
-    ("invoice", "customerid"),
-    ("invoice", "billingaddress"),
-    ("invoice", "billingpostalcode")
-}
+# BLOCKED_COLUMNS = {
+#     ("invoice", "customerid"),
+#     ("invoice", "billingaddress"),
+#     ("invoice", "billingpostalcode")
+# }
+BLOCKED_COLUMNS = set()
 
 
 ALLOWED_FUNCTIONS = {
